@@ -289,6 +289,140 @@
     html.dark .ans-table td { border-bottom-color: #272727; }
     .ans-table tbody tr:last-child td { border-bottom: none; }
     .ans-table tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.05); }
+
+    /* Навигация на 5 вкладок (адаптивная, общая для online и offline) */
+    .main-nav-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem;
+    }
+    .main-nav-grid .tab-btn-tracks { grid-column: span 2 / span 2; }
+    @media (min-width: 640px) {
+      .main-nav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+      .main-nav-grid .tab-btn-tracks { grid-column: auto; }
+    }
+
+    /* Раздел «Трек-план» (1_18.md + 2_15.md) */
+    .tk-panel {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem;
+      padding: 1rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (min-width: 640px) { .tk-panel { padding: 1.25rem; } }
+    html.dark .tk-panel { background: #1f1f1f; border-color: #313131; }
+
+    .tk-stats-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem;
+    }
+    @media (min-width: 768px) { .tk-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tk-stat-box {
+      padding: 0.75rem 0.9rem; border-radius: 0.75rem;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    html.dark .tk-stat-box { background: #272727; border-color: #313131; }
+    .tk-stat-bar {
+      height: 0.4rem; width: 100%; border-radius: 9999px;
+      background: #e2e8f0; overflow: hidden; margin-top: 0.45rem;
+    }
+    html.dark .tk-stat-bar { background: #131209; }
+    .tk-stat-fill { height: 100%; border-radius: 9999px; background: #f59e0b; transition: width 0.25s ease; }
+    .tk-stat-fill.is-emerald { background: #10b981; }
+
+    .tk-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tk-pill {
+      min-height: 2.35rem; padding: 0.35rem 0.75rem; border-radius: 0.7rem;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    html.dark .tk-pill { border-color: #313131; background: #272727; color: #cbd5e1; }
+    .tk-pill:hover { border-color: #f59e0b; }
+    .tk-pill.is-active, html.dark .tk-pill.is-active { background: #f59e0b; color: #131209; border-color: #f59e0b; }
+
+    .tk-matrix-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: 0.35rem;
+      margin-top: 0.65rem;
+    }
+    .tk-mx-btn {
+      padding: 0.35rem 0.3rem; border-radius: 0.55rem; text-align: center;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #475569;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; line-height: 1.25;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    html.dark .tk-mx-btn { border-color: #313131; background: #272727; color: #94a3b8; }
+    .tk-mx-btn:hover { border-color: #f59e0b; transform: translateY(-1px); }
+    .tk-mx-btn.cov-1, html.dark .tk-mx-btn.cov-1 { background: rgba(14, 165, 233, 0.12); border-color: rgba(14, 165, 233, 0.4); color: #0369a1; }
+    .tk-mx-btn.cov-2, html.dark .tk-mx-btn.cov-2 { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #b45309; }
+    .tk-mx-btn.cov-3, html.dark .tk-mx-btn.cov-3 { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.48); color: #047857; }
+    html.dark .tk-mx-btn.cov-1 { color: #7dd3fc; }
+    html.dark .tk-mx-btn.cov-2 { color: #fcd34d; }
+    html.dark .tk-mx-btn.cov-3 { color: #6ee7b7; }
+
+    .tk-session-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.7rem 0.95rem; border-radius: 0.85rem;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #92400e; font-weight: 700; font-size: 0.92rem;
+    }
+    html.dark .tk-session-banner { color: #fcd34d; }
+    .tk-sec-badge {
+      font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.65rem; border-radius: 9999px;
+      background: #ffffff; color: #92400e; border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    html.dark .tk-sec-badge { background: #1f1f1f; color: #fcd34d; }
+
+    .tk-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem;
+      padding: 1rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); transition: border-color 0.2s ease;
+    }
+    @media (min-width: 640px) { .tk-card { padding: 1.2rem; } }
+    html.dark .tk-card { background: #1f1f1f; border-color: #313131; }
+    .tk-card.is-complete, html.dark .tk-card.is-complete { border-color: rgba(16, 185, 129, 0.55); }
+
+    .tk-steps-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.75rem;
+    }
+    .tk-step-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      min-height: 2.35rem; padding: 0.35rem 0.7rem; border-radius: 0.65rem;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    }
+    html.dark .tk-step-btn { border-color: #313131; background: #272727; color: #cbd5e1; }
+    .tk-step-btn:hover { border-color: #f59e0b; }
+    .tk-step-btn.is-checked, html.dark .tk-step-btn.is-checked {
+      background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5);
+      color: #047857; font-weight: 700;
+    }
+    html.dark .tk-step-btn.is-checked { color: #6ee7b7; }
+
+    .tk-selfcheck {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 0.75rem;
+      background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.28);
+      font-size: 0.83rem; line-height: 1.5; color: #0c4a6e;
+    }
+    html.dark .tk-selfcheck { color: #e0f2fe; background: rgba(56, 189, 248, 0.08); }
+
+    .tk-answer-box {
+      margin-top: 0.75rem; border-radius: 0.75rem;
+      border: 1px solid #cbd5e1; background: #f8fafc; overflow: hidden;
+    }
+    html.dark .tk-answer-box { border-color: #313131; background: #272727; }
+    .tk-answer-summary {
+      padding: 0.6rem 0.85rem; font-size: 0.8rem; font-weight: 700;
+      color: #b45309; cursor: pointer; user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    html.dark .tk-answer-summary { color: #fcd34d; }
+    .tk-answer-body {
+      padding: 0.75rem 0.85rem; border-top: 1px solid #e2e8f0; font-size: 0.85rem; line-height: 1.55;
+    }
+    html.dark .tk-answer-body { border-top-color: #313131; }
+    .tk-subtabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.65rem; }
+    .tk-mini-btn {
+      min-height: 1.9rem; padding: 0.2rem 0.55rem; border-radius: 0.5rem;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #475569;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    html.dark .tk-mini-btn { border-color: #313131; background: #1f1f1f; color: #cbd5e1; }
+    .tk-mini-btn.is-active, html.dark .tk-mini-btn.is-active { background: #f59e0b; color: #131209; border-color: #f59e0b; }
+
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-industrial-950 dark:text-slate-100 min-h-dvh transition-colors duration-300 selection:bg-amber-500/30 selection:text-amber-200">
@@ -353,7 +487,7 @@
       </div>
 
       <!-- Четыре основные крупные вкладки -->
-      <nav class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-slate-200/80 dark:bg-industrial-900 border border-slate-300/60 dark:border-industrial-800">
+      <nav class="mt-3 main-nav-grid p-1 rounded-2xl bg-slate-200/80 dark:bg-industrial-900 border border-slate-300/60 dark:border-industrial-800">
         <button id="tabBtnTickets" type="button" class="tab-btn flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20">
           <svg class="hidden sm:block sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
@@ -364,7 +498,7 @@
           <svg class="hidden sm:block sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
           </svg>
-          <span class="truncate">Выжимка <span class="hidden lg:inline">(Вопрос–Ответ)</span></span>
+          <span class="truncate">Выжимка <span class="hidden lg:inline">(62)</span></span>
         </button>
         <button id="tabBtnDevice" type="button" class="tab-btn flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
           <svg class="hidden sm:block sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -377,6 +511,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
           </svg>
           <span class="truncate">Термины <span class="hidden lg:inline">(Словарь)</span></span>
+        </button>
+        <button id="tabBtnTracks" type="button" class="tab-btn tab-btn-tracks flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          <svg class="hidden sm:block sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="truncate">Трек-план <span class="hidden lg:inline">(33)</span></span>
         </button>
       </nav>
     </div>
@@ -772,6 +912,64 @@
       </div>
 
       <div id="termsList" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"></div>
+    </section>
+
+
+    <!-- ==================== ВКЛАДКА 5: ТРЕК-ПЛАН (ЗОЛОТОЕ ЯДРО 18 + ВТОРАЯ ОЧЕРЕДЬ 15) ==================== -->
+    <section id="viewTracks" class="hidden space-y-5 animate-fade-in">
+      <div class="tk-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🎯</span>
+              <span>План подготовки: Золотое ядро (18) + Вторая очередь (15)</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              33 самые частые темы закрывают 91 из 120 вопросов (76%) и все 40 билетов без единого пустого. Отмечайте 3 этапа каждой темы и проверяйте себя без подглядывания.
+            </p>
+          </div>
+          <button id="tracksResetBtn" type="button" class="text-xs text-rose-500 hover:text-rose-400 font-semibold shrink-0">
+            Сбросить трекер
+          </button>
+        </div>
+
+        <div id="tracksStatsGrid" class="tk-stats-grid"></div>
+
+        <details id="tracksMatrixDetails" class="tk-answer-box">
+          <summary class="tk-answer-summary">
+            <span>📊 Живая матрица покрытия 40 билетов (нажмите на билет для перехода)</span>
+            <span id="tracksMatrixSummaryRight" class="text-xs opacity-80">0 / 120 вопр.</span>
+          </summary>
+          <div class="tk-answer-body">
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Цвет показывает, сколько из 3 вопросов каждого билета закрыто темами, у которых отмечены все 3 этапа (или «Выучил в базе»).
+            </p>
+            <div id="tracksCoverageMatrix" class="tk-matrix-grid"></div>
+          </div>
+        </details>
+
+        <div class="space-y-2.5 pt-1">
+          <div id="tracksSwitcherRow" class="tk-pills"></div>
+          <div id="tracksSessionRow" class="tk-pills"></div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+              </svg>
+              <input id="tracksSearch" type="text" placeholder="Поиск по темам трека, билетам (№19) или самопроверке..." class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-slate-100 dark:bg-industrial-850 border border-slate-200 dark:border-industrial-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
+              <button id="clearTracksSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">✕</button>
+            </div>
+            <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 min-h-11 rounded-xl bg-slate-100 dark:bg-industrial-850 border border-slate-200 dark:border-industrial-800 cursor-pointer select-none text-sm font-medium shrink-0">
+              <input id="tracksOnlyIncompleteToggle" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+              <span>Только незавершённые</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="tracksIntroBanner"></div>
+      <div id="tracksList" class="space-y-4"></div>
+      <div id="tracksOutroBanner"></div>
     </section>
 
   </main>
@@ -6600,6 +6798,1060 @@
       'ТО, нормативы и эксплуатация'
     ];
 
+    const STUDY_TRACKS = [
+          {
+                "id": 1,
+                "title": "Трек-чеклист 1: Золотое ядро (ТОП-18 тем)",
+                "shortTitle": "Трек 1: Золотое ядро",
+                "introHtml": "Эти <b>18 тем</b> (29% от всей базы) закрывают <b>61 из 120 вопросов (51%)</b> и встречаются в <b>36 из 40 билетов (90%)</b>. Отмечайте 3 этапа по каждой теме, вспоминайте ответы по вопросам самоконтроля и при необходимости раскрывайте текст прямо внутри карточки.",
+                "howHtml": [
+                      "Иди строго по сессиям (3 короткие сессии по 6 тем — реально закрыть за 2–3 вечера).",
+                      "Напротив каждой темы отмечай три этапа: прочитал Уровень 2 → рассказал вслух без подглядывания → проверил себя по вопросам самоконтроля и Уровню 3."
+                ],
+                "sessions": [
+                      {
+                            "num": 1,
+                            "title": "Супер-хиты (главные темы экзамена)",
+                            "items": [
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 1,
+                                        "topicId": "clutch_free_play",
+                                        "title": "Проверка и регулировка свободного хода педали сцепления КАМАЗ-4310 (Н10-ТП / Н38, Н40)",
+                                        "freq": "6 раз",
+                                        "ticketsRaw": "Билеты №4 (в.3), №10 (в.3), №11 (в.3), №33 (в.3), №35 (в.2), №36 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 4,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№4 (в.3)"
+                                              },
+                                              {
+                                                    "num": 10,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№10 (в.3)"
+                                              },
+                                              {
+                                                    "num": 11,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№11 (в.3)"
+                                              },
+                                              {
+                                                    "num": 33,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№33 (в.3)"
+                                              },
+                                              {
+                                                    "num": 35,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№35 (в.2)"
+                                              },
+                                              {
+                                                    "num": 36,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№36 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №53 (clutch_free_play) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "нормы свободного и полного хода педали? чем регулируется? какая гайка и обязательный элемент фиксации? времена Н38 / Н40 / 10-ТП?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 2,
+                                        "topicId": "injection_angle",
+                                        "title": "Проверка и установка угла опережения впрыска топлива КАМАЗ-740 (Н16)",
+                                        "freq": "4 раза",
+                                        "ticketsRaw": "Билеты №3 (в.2), №12 (в.3), №30 (в.3), №40 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 3,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№3 (в.2)"
+                                              },
+                                              {
+                                                    "num": 12,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№12 (в.3)"
+                                              },
+                                              {
+                                                    "num": 30,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№30 (в.3)"
+                                              },
+                                              {
+                                                    "num": 40,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№40 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №35 (injection_angle) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "зачем отводить КВ назад и подводить муфту строго по ходу вращения? в какую сторону крутить муфту? главное правило про фиксатор маховика? время Н16?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 3,
+                                        "topicId": "oil_filter_clog",
+                                        "title": "Проверка засорённости полнопоточного фильтра масла (Н9)",
+                                        "freq": "4 раза",
+                                        "ticketsRaw": "Билеты №13 (в.2), №28 (в.3), №35 (в.3), №37 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 13,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№13 (в.2)"
+                                              },
+                                              {
+                                                    "num": 28,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№28 (в.3)"
+                                              },
+                                              {
+                                                    "num": 35,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№35 (в.3)"
+                                              },
+                                              {
+                                                    "num": 37,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№37 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №38 (oil_filter_clog) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "почему двигатель обязательно прогревать? какие обороты выставить по тахометру? что означает горящая лампа? время Н9?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 4,
+                                        "topicId": "wheel_replace",
+                                        "title": "Замена переднего колеса КАМАЗ-4310 запасным (Н32-В / Н45–46)",
+                                        "freq": "4 раза",
+                                        "ticketsRaw": "Билеты №16 (в.3), №19 (в.2), №34 (в.2), №39 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 16,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№16 (в.3)"
+                                              },
+                                              {
+                                                    "num": 19,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№19 (в.2)"
+                                              },
+                                              {
+                                                    "num": 34,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№34 (в.2)"
+                                              },
+                                              {
+                                                    "num": 39,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№39 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №23 (wheel_replace) → lvl2_02 / lvl3_01",
+                                        "selfCheck": "правильный порядок ТБ до ослабления гаек? действия с шинными кранами и уплотняющей пастой (Карта 42)? обязательный страховочный элемент под мост? работа с гидронасосом запаски (Н46)?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 5,
+                                        "topicId": "gur_bleed",
+                                        "title": "Удаление воздуха (прокачка) из системы ГУР КАМАЗ-4310 (Н52)",
+                                        "freq": "4 раза",
+                                        "ticketsRaw": "Билеты №19 (в.3), №24 (в.3), №34 (в.3), №39 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 19,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№19 (в.3)"
+                                              },
+                                              {
+                                                    "num": 24,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№24 (в.3)"
+                                              },
+                                              {
+                                                    "num": 34,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№34 (в.3)"
+                                              },
+                                              {
+                                                    "num": 39,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№39 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №60 (gur_bleed) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "что отсоединяют перед началом? на сколько отворачивать клапан? до какого момента крутить руль влево/вправо? сколько раз повторить и что обязательно зашплинтовать в конце?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 1,
+                                        "num": 6,
+                                        "topicId": "gur_oil_level",
+                                        "title": "Проверка уровня масла в бачке насоса ГУР КАМАЗ-4310 (Н51) *(в связке с темой №5)*",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №18 (в.3), №22 (в.3), №32 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 18,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№18 (в.3)"
+                                              },
+                                              {
+                                                    "num": 22,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№22 (в.3)"
+                                              },
+                                              {
+                                                    "num": 32,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№32 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №59 (gur_oil_level) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "положение передних колёс и режим двигателя? главное требование чистоты и через что доливать? марка масла? время Н51?"
+                                  }
+                            ]
+                      },
+                      {
+                            "num": 2,
+                            "title": "Двигатель, топливная система и смазка",
+                            "items": [
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 7,
+                                        "topicId": "valve_clearance",
+                                        "title": "Проверка и регулировка тепловых зазоров клапанов ГРМ КАМАЗ-740 (Н3)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №1 (в.2), №26 (в.3), №31 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 1,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№1 (в.2)"
+                                              },
+                                              {
+                                                    "num": 26,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№26 (в.3)"
+                                              },
+                                              {
+                                                    "num": 31,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№31 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №34 (valve_clearance) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "температурное условие? зазоры впуск/выпуск и момент стоек? 4 положения КВ и пары цилиндров? когда поднять фиксатор? повторный замер щупом?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 8,
+                                        "topicId": "fuel_bleed",
+                                        "title": "Устранение подсоса воздуха и прокачка топливной системы дизеля (Н27-В / Н18)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №2 (в.3), №9 (в.2), №11 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 2,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№2 (в.3)"
+                                              },
+                                              {
+                                                    "num": 9,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№9 (в.2)"
+                                              },
+                                              {
+                                                    "num": 11,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№11 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №36 (fuel_bleed) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "на каком участке возможен подсос и как его найти? какой болт ослабляют? критическое финальное действие с рукояткой ручного насоса? времена 27-В и Н18?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 9,
+                                        "topicId": "diesel_no_start",
+                                        "title": "Неисправности, препятствующие пуску дизеля и отсутствие подачи топлива (Н17)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №4 (в.1), №8 (в.1 — ЯМЗ-238), №13 (в.1 — УРАЛ-4320)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 4,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№4 (в.1)"
+                                              },
+                                              {
+                                                    "num": 8,
+                                                    "q": 1,
+                                                    "note": "ЯМЗ-238",
+                                                    "label": "№8 (в.1 — ЯМЗ-238)"
+                                              },
+                                              {
+                                                    "num": 13,
+                                                    "q": 1,
+                                                    "note": "УРАЛ-4320",
+                                                    "label": "№13 (в.1 — УРАЛ-4320)"
+                                              }
+                                        ],
+                                        "readHint": "тема №10 (diesel_no_start) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "алгоритм поиска по Н17 от ТННД к баку? специфика ЯМЗ-238 для Билета №8? минимум 4 нетопливные причины незапуска (включая заслонку горного тормоза)?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 10,
+                                        "topicId": "low_power",
+                                        "title": "Снижение мощности, неустойчивая работа и дымление двигателя",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №6 (в.1), №10 (в.1 — с дымлением), №37 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 6,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№6 (в.1)"
+                                              },
+                                              {
+                                                    "num": 10,
+                                                    "q": 1,
+                                                    "note": "с дымлением",
+                                                    "label": "№10 (в.1 — с дымлением)"
+                                              },
+                                              {
+                                                    "num": 37,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№37 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №11 (low_power) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "оговорка про атмосферный КАМАЗ-740.10 (без турбины)? диагностика по 3 цветам дыма? цепочка проверки от фильтров к ТНВД и ЦПГ?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 11,
+                                        "topicId": "oil_filter_replace",
+                                        "title": "Смена фильтрующих элементов полнопоточного фильтра масла (Н12)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №13 (в.3), №27 (в.3), №40 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 13,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№13 (в.3)"
+                                              },
+                                              {
+                                                    "num": 27,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№27 (в.3)"
+                                              },
+                                              {
+                                                    "num": 40,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№40 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №39 (oil_filter_replace) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "сколько секций и правило замены? чем мыть колпаки? что обязательно сделать со щупом через 5–10 мин после пуска и остановки?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 2,
+                                        "num": 12,
+                                        "topicId": "oil_level_quality",
+                                        "title": "Проверка уровня и качества масла в поддоне картера двигателя (Н10)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №14 (в.2), №31 (в.3), №38 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 14,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№14 (в.2)"
+                                              },
+                                              {
+                                                    "num": 31,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№31 (в.3)"
+                                              },
+                                              {
+                                                    "num": 38,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№38 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №40 (oil_level_quality) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "условия замера и метки на щупе? марки моторного масла КАМАЗ-740? признаки загрязнения/воды и признаки разжижения (нитка плёнки и запах)?"
+                                  }
+                            ]
+                      },
+                      {
+                            "num": 3,
+                            "title": "Устройство КШМ, охлаждение, пуск и система ТО",
+                            "items": [
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 13,
+                                        "topicId": "kshm",
+                                        "title": "КШМ: назначение, устройство и принцип действия",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №7 (в.1), №32 (в.1), №40 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 7,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№7 (в.1)"
+                                              },
+                                              {
+                                                    "num": 32,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№32 (в.1)"
+                                              },
+                                              {
+                                                    "num": 40,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№40 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №17 (kshm) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "неподвижные и подвижные группы деталей? особенности именно КАМАЗ-740 (количество ГБЦ, тип гильз, опоры КВ, порядок работы цилиндров, шаг отверстий маховика)?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 14,
+                                        "topicId": "coolant_fill_4310",
+                                        "title": "Заполнение системы охлаждения КАМАЗ-4310 с прогревом (Н4)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №8 (в.3), №30 (в.2), №32 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 8,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№8 (в.3)"
+                                              },
+                                              {
+                                                    "num": 30,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№30 (в.2)"
+                                              },
+                                              {
+                                                    "num": 32,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№32 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №42 (coolant_fill_4310) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "объём канистр? положение крана отопителя в начале и после прогрева? уровень первичной заливки по крану 2? до какой температуры прогреть перед доливом?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 15,
+                                        "topicId": "belt_replace",
+                                        "title": "Замена и регулировка натяжения ремня помпы и генератора КАМАЗ-4310 (Н6)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №23 (в.2), №36 (в.3), №38 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 23,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№23 (в.2)"
+                                              },
+                                              {
+                                                    "num": 36,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№36 (в.3)"
+                                              },
+                                              {
+                                                    "num": 38,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№38 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №43 (belt_replace) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "правило парной замены? куда упираться при натяжении? усилие нажатия и норма прогиба по линейке? как натягиваются ремни гидромуфты?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 16,
+                                        "topicId": "pjd_no_fuel",
+                                        "title": "Неисправность ПЖД-30: отсутствие или недостаток топлива к форсунке",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №9 (в.1), №24 (в.1), №30 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 9,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№9 (в.1)"
+                                              },
+                                              {
+                                                    "num": 24,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№24 (в.1)"
+                                              },
+                                              {
+                                                    "num": 30,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№30 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №14 (pjd_no_fuel) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "цепочка поиска от бака до форсунки? роль термопредохранителя и э/м клапана? чем нельзя чистить сопло? 3 доппричины для УРАЛ-4320 (зажигание, электроды, заслонка)?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 17,
+                                        "topicId": "start_efu",
+                                        "title": "Пуск двигателя с помощью электрофакельного устройства — ЭФУ (Н22)",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №15 (в.3), №18 (в.2), №20 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 15,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№15 (в.3)"
+                                              },
+                                              {
+                                                    "num": 18,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№18 (в.2)"
+                                              },
+                                              {
+                                                    "num": 20,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№20 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №47 (start_efu) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "до какого момента прокачивать топливо? положение газа и сцепления? лимит времени стартера и общий лимит удержания кнопки ЭФУ? главный запрет на работающем моторе?"
+                                  },
+                                  {
+                                        "track": 1,
+                                        "session": 3,
+                                        "num": 18,
+                                        "topicId": "to_periodicity",
+                                        "title": "Виды и периодичность ТО УРАЛ-4320 и КАМАЗ-4310",
+                                        "freq": "3 раза",
+                                        "ticketsRaw": "Билеты №16 (в.1), №21 (в.1), №38 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 16,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№16 (в.1)"
+                                              },
+                                              {
+                                                    "num": 21,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№21 (в.1)"
+                                              },
+                                              {
+                                                    "num": 38,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№38 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №1 (to_periodicity) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "КО, обкатка (ТО-1000), пробеги ЕО / ТО-1 / ТО-2 / СО для I категории? корректировка в тяжёлых условиях? малый пробег и ТО на хранении (ТО-1х / ТО-2х)?"
+                                  }
+                            ]
+                      }
+                ],
+                "summaryBullets": [
+                      "<b>Закрыто вопросов:</b> 61 из 120 (50,8%).",
+                      "<b>Полностью закрыты (3 из 3 вопросов):</b> Билеты <b>№13, 30, 32, 38, 40</b> (5 билетов).",
+                      "<b>Закрыты на 2 из 3 вопросов:</b> Билеты <b>№4, 8, 9, 10, 11, 16, 18, 19, 24, 31, 34, 35, 36, 37, 39</b> (15 билетов).",
+                      "<b>Закрыты на 1 из 3 вопросов:</b> 16 билетов.",
+                      "<b>Остались пока пустыми (0 из 3):</b> всего 4 билета (<b>№5, 17, 25, 29</b>) — все они полностью закрываются сразу на 2 из 3 в <b>Треке 2</b>."
+                ],
+                "topicCount": 18
+          },
+          {
+                "id": 2,
+                "title": "Трек-чеклист 2: Вторая очередь (15 тем по 2 повтора)",
+                "shortTitle": "Трек 2: Вторая очередь",
+                "introHtml": "Эти <b>15 тем</b> добавляют ещё <b>30 вопросов</b> к Золотому ядру: вместе с Треком 1 вы закрываете <b>91 из 120 вопросов (76%)</b> и получаете <b>100% покрытие всех 40 билетов</b> (ни одного пустого билета, в 35 из 40 билетов готово минимум 2–3 ответа).",
+                "howHtml": [
+                      "Переходи сюда сразу после закрытия Трека 1.",
+                      "Темы сгруппированы в 3 смысловые сессии по 5 тем — связки («АКБ + ПЖД = снятие с хранения», «ГРМ + питание + центрифуга») запоминаются в 2 раза быстрее, чем вразброс."
+                ],
+                "sessions": [
+                      {
+                            "num": 1,
+                            "title": "Пуск, АКБ, хранение и ЕТО (единая связка)",
+                            "items": [
+                                  {
+                                        "track": 2,
+                                        "session": 1,
+                                        "num": 1,
+                                        "topicId": "akb_install",
+                                        "title": "Установка аккумуляторных батарей на УРАЛ-4320 / КАМАЗ-4310 (Н1-В / Н24)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №5 (в.3), №15 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 5,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№5 (в.3)"
+                                              },
+                                              {
+                                                    "num": 15,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№15 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №49 (akb_install) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "дистанция переноски и число помощников? схема соединения на 24 В? строгий порядок подключения «+» и «-»? чем смазать клеммы? два финальных действия курсанта?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 1,
+                                        "num": 2,
+                                        "topicId": "akb_state",
+                                        "title": "Состояние АКБ 6СТ-190: уровень, плотность и степень разряда (Н25, Н26)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №19 (в.1), №33 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 19,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№19 (в.1)"
+                                              },
+                                              {
+                                                    "num": 33,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№33 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №28 (akb_state) → lvl2_02 / lvl3_01",
+                                        "selfCheck": "ТБ и норма уровня (чем доливать)? чему равно падение на 0,01 г/см³? 5 градаций Карты 28? пределы разряда зимой/летом, разброс по банкам и температурная поправка?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 1,
+                                        "num": 3,
+                                        "topicId": "start_pjd_antifreeze",
+                                        "title": "Пуск двигателя с применением ПЖД-30 на антифризе (Н4-В / Н21)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №5 (в.2), №14 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 5,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№5 (в.2)"
+                                              },
+                                              {
+                                                    "num": 14,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№14 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №45 (start_pjd_antifreeze) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "отличие пульта КАМАЗ-4310 (Карта 24: 0–I–II–III и 70–80 °C) от пульта УРАЛ-4320 / 04-В («Продув / Работа» и 50–60 °C)? время продувки, подогрева и свечи? порядок остановки ПЖД?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 1,
+                                        "num": 4,
+                                        "topicId": "remove_storage",
+                                        "title": "Снятие машины с кратковременного хранения (Н2-В) *(логика: тема №1 + тема №3)*",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №6 (в.2), №10 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 6,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№6 (в.2)"
+                                              },
+                                              {
+                                                    "num": 10,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№10 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №50 (remove_storage) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "исходные условия (АКБ и ОЖ)? все 10 шагов без пропуска (от доставки АКБ и звукового сигнала до продувки и перевода переключателя электродвигателя в нейтраль)? времена для Урала и КАМАЗа?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 1,
+                                        "num": 5,
+                                        "topicId": "eto_end_day",
+                                        "title": "Подготовка машины к движению в конце рабочего дня — ЕТО (Н10-В / Н2 ЕО)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №6 (в.3), №29 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 6,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№6 (в.3)"
+                                              },
+                                              {
+                                                    "num": 29,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№29 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №52 (eto_end_day) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "зачем заправлять полные баки? 8 шагов 10-В? два обязательных зимних правила Карты 04 (порог температуры для снятия АКБ и действия при воде)?"
+                                  }
+                            ]
+                      },
+                      {
+                            "num": 2,
+                            "title": "Двигатель и его системы",
+                            "items": [
+                                  {
+                                        "track": 2,
+                                        "session": 2,
+                                        "num": 6,
+                                        "topicId": "grm",
+                                        "title": "ГРМ: назначение, устройство и принцип действия",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №11 (в.1), №31 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 11,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№11 (в.1)"
+                                              },
+                                              {
+                                                    "num": 31,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№31 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №18 (grm) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "назначение строго для дизеля (чистый воздух, без карбюраторов!)? особенности КАМАЗ-740 (где распредвал, где привод, передаточное отношение, сколько пружин)? цепочка передачи движения и зазоры?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 2,
+                                        "num": 7,
+                                        "topicId": "fuel_sys",
+                                        "title": "Система питания дизельных двигателей: назначение, устройство и принцип",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №17 (в.1), №39 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 17,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№17 (в.1)"
+                                              },
+                                              {
+                                                    "num": 39,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№39 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №20 (fuel_sys) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "три контура (НД, ВД, дренаж) и их давления? путь топлива от бака к форсунке? роль перепускного клапана ТНВД и клапана-жиклёра ФТОТ? воздушная и выпускная части?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 2,
+                                        "num": 8,
+                                        "topicId": "uneven_work",
+                                        "title": "Неравномерная работа двигателя (КАМАЗ-740 / УРАЛ-4320)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №15 (в.1), №22 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 15,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№15 (в.1)"
+                                              },
+                                              {
+                                                    "num": 22,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№22 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №12 (uneven_work) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "главный практический метод поиска неработающего цилиндра и правило ТБ при нём? все причины от фильтров и подсоса до трубок ВД, форсунок, ТНВД, регулятора и клапанов?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 2,
+                                        "num": 9,
+                                        "topicId": "centrifuge",
+                                        "title": "Разборка, сборка и проверка центрифуги КАМАЗ-740 (Н3-ТП / Н8)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №7 (в.2), №9 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 7,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№7 (в.2)"
+                                              },
+                                              {
+                                                    "num": 9,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№9 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №37 (centrifuge) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "два строгих запрета (ротор и инструмент очистки)? фиксация стопорными пальцами? точная сборка колпака ротора центрифуги по меткам? проверка рукой и на слух после остановки?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 2,
+                                        "num": 10,
+                                        "topicId": "hydromuft_check",
+                                        "title": "Проверка включения гидромуфты привода вентилятора КАМАЗ-740 (Н7)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №28 (в.2), №37 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 28,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№28 (в.2)"
+                                              },
+                                              {
+                                                    "num": 37,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№37 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №44 (hydromuft_check) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "расшифровка всех 3 положений («О», «П», «А») и температура авто-включения? порядок проверки с холодного двигателя? в какое положение обязательно вернуть в конце?"
+                                  }
+                            ]
+                      },
+                      {
+                            "num": 3,
+                            "title": "Тормоза, рулевое управление, марш и лебёдка",
+                            "items": [
+                                  {
+                                        "track": 2,
+                                        "session": 3,
+                                        "num": 11,
+                                        "topicId": "wheel_brake_adj",
+                                        "title": "Частичная регулировка колёсного тормозного механизма КАМАЗ-4310 (Н60)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №25 (в.2), №33 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 25,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№25 (в.2)"
+                                              },
+                                              {
+                                                    "num": 33,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№33 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №24 (wheel_brake_adj) → lvl2_02 / lvl3_01",
+                                        "selfCheck": "условие по температуре и порогу хода штока? ловушка с ручником для переднего vs среднего/заднего мостов? фиксатор оси червяка? норма хода штока и допустимая разность по мосту?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 3,
+                                        "num": 12,
+                                        "topicId": "energy_acc_off",
+                                        "title": "Механическое выключение пружинного энергоаккумулятора КАМАЗ-4310 (Н54)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №23 (в.3), №27 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 23,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№23 (в.3)"
+                                              },
+                                              {
+                                                    "num": 27,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№27 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №57 (energy_acc_off) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "обязательный шаг №1 по ТБ до любых работ? сколько камер и какого типа? в какую сторону выворачивать винт 1? правила буксировки и что сделать после ремонта?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 3,
+                                        "num": 13,
+                                        "topicId": "steering_play",
+                                        "title": "Повышенный свободный ход (люфт) рулевого колеса (Н50)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №26 (в.1), №29 (в.1)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 26,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№26 (в.1)"
+                                              },
+                                              {
+                                                    "num": 29,
+                                                    "q": 1,
+                                                    "note": "",
+                                                    "label": "№29 (в.1)"
+                                              }
+                                        ],
+                                        "readHint": "тема №16 (steering_play) → lvl2_01 / lvl3_01",
+                                        "selfCheck": "нормы осевого и углового люфта (эксплуатация и новый)? как убрать осевой люфт (гайка 1)? цепочка поиска углового люфта от колонки до ступиц и ГУР?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 3,
+                                        "num": 14,
+                                        "topicId": "prep_march_ko",
+                                        "title": "Подготовка машины к продолжению движения в ходе марша — КО (Н9-В)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №8 (в.2), №25 (в.3)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 8,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№8 (в.2)"
+                                              },
+                                              {
+                                                    "num": 25,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№25 (в.3)"
+                                              }
+                                        ],
+                                        "readHint": "тема №33 (prep_march_ko) → lvl2_02 / lvl3_02",
+                                        "selfCheck": "все 11 шагов карты 09-В? что обязательно добавить по реальной специфике маршевого привала (тактильный контроль нагрева узлов, шины, груз, конденсат)?"
+                                  },
+                                  {
+                                        "track": 2,
+                                        "session": 3,
+                                        "num": 15,
+                                        "topicId": "winch_pull",
+                                        "title": "Вытаскивание другой машины с использованием лебёдки (Н23-В / Н63)",
+                                        "freq": "2 раза",
+                                        "ticketsRaw": "Билеты №3 (в.3), №17 (в.2)",
+                                        "ticketRefs": [
+                                              {
+                                                    "num": 3,
+                                                    "q": 3,
+                                                    "note": "",
+                                                    "label": "№3 (в.3)"
+                                              },
+                                              {
+                                                    "num": 17,
+                                                    "q": 2,
+                                                    "note": "",
+                                                    "label": "№17 (в.2)"
+                                              }
+                                        ],
+                                        "readHint": "тема №62 (winch_pull) → lvl2_03 / lvl3_02",
+                                        "selfCheck": "4 главных правила ТБ (рукавицы, линия троса, витки на барабане, срезной палец)? дистанция, передача КПП, ослабление троса и на какой крюк цеплять в конце? отличие самовытаскивания (Н63)?"
+                                  }
+                            ]
+                      }
+                ],
+                "summaryBullets": [
+                      "<b>Закрыто вопросов:</b> <b>91 из 120 (75,8%)</b>.",
+                      "<b>Полностью закрыты (3 из 3 вопросов — 16 билетов):</b> <b>№6, 8, 9, 10, 11, 13, 15, 19, 30, 31, 32, 33, 37, 38, 39, 40</b>.",
+                      "<b>Закрыты на 2 из 3 вопросов (19 билетов):</b> <b>№3, 4, 5, 7, 14, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36</b>.",
+                      "<b>Закрыты на 1 из 3 вопросов (5 билетов):</b> <b>№1, 2, 12, 20, 21</b>.",
+                      "<b>Пустых билетов (0 из 3):</b> <b>0</b>."
+                ],
+                "topicCount": 15
+          }
+    ];
+
     // =========================================================================
     // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНЕНИЕ В LOCALSTORAGE
     // =========================================================================
@@ -6608,7 +7860,8 @@
       doneTickets: 'vek_done_tickets_v1',
       knownParts: 'vek_known_parts_v1',
       theme: 'vek_theme_v1',
-      answerMode: 'vek_answer_level_v1'
+      answerMode: 'vek_answer_level_v1',
+      trackSteps: 'vek_track_steps_v1'
     };
 
     function loadAnswerMode() {
@@ -6640,6 +7893,17 @@
       syncAnswerModeButtons();
       renderTicketCard();
       renderSummaryList();
+      if (state.activeTab === 'tracks') renderTracksView();
+    }
+
+    function loadTrackSteps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.trackSteps);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
     }
 
     function loadSet(key) {
@@ -6689,7 +7953,14 @@
       termsComplexOnly: false,
       learnedTopics: loadSet(STORAGE_KEYS.learnedTopics),
       doneTickets: loadSet(STORAGE_KEYS.doneTickets),
-      cheatOpen: true
+      cheatOpen: true,
+      activeTrack: '1',
+      activeTrackSession: 'all',
+      tracksSearch: '',
+      tracksOnlyIncomplete: false,
+      trackSteps: loadTrackSteps(),
+      trackAnsTabByUid: {},
+      openTrackSpoilerUids: {}
     };
 
     // =========================================================================
@@ -7685,6 +8956,327 @@
       }).join('');
     }
 
+
+    // =========================================================================
+    // 6.7. ВКЛАДКА «ТРЕК-ПЛАН» (1_18.md + 2_15.md)
+    // =========================================================================
+    const TRACK_STEP_DEFS = [
+      ['read', '1. Прочитан'],
+      ['spoken', '2. Рассказал вслух'],
+      ['drill', '3. Закрепил (Ур. 3)']
+    ];
+
+    function getTrackStepsForTopic(topicId) {
+      const e = state.trackSteps[topicId];
+      return {
+        read: Boolean(e && e.read),
+        spoken: Boolean(e && e.spoken),
+        drill: Boolean(e && e.drill)
+      };
+    }
+
+    function isTopicTrackComplete(topicId) {
+      const st = getTrackStepsForTopic(topicId);
+      return st.read && st.spoken && st.drill;
+    }
+
+    function toggleTrackStep(topicId, stepKey) {
+      const prev = getTrackStepsForTopic(topicId);
+      const next = { ...prev, [stepKey]: !prev[stepKey] };
+      if (!next.read && !next.spoken && !next.drill) {
+        delete state.trackSteps[topicId];
+      } else {
+        state.trackSteps[topicId] = next;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.trackSteps, JSON.stringify(state.trackSteps));
+      } catch (e) {}
+      renderTracksView();
+    }
+
+    function getVisibleTracksList() {
+      if (state.activeTrack === '1') return STUDY_TRACKS.filter(t => t.id === 1);
+      if (state.activeTrack === '2') return STUDY_TRACKS.filter(t => t.id === 2);
+      return STUDY_TRACKS;
+    }
+
+    function computeTrackProgress(trackObj) {
+      let doneTopics = 0;
+      let doneSteps = 0;
+      let totalTopics = 0;
+      trackObj.sessions.forEach(sec => {
+        sec.items.forEach(it => {
+          totalTopics++;
+          const s = getTrackStepsForTopic(it.topicId);
+          doneSteps += (s.read ? 1 : 0) + (s.spoken ? 1 : 0) + (s.drill ? 1 : 0);
+          if (s.read && s.spoken && s.drill) doneTopics++;
+        });
+      });
+      return { doneTopics, totalTopics, doneSteps, totalSteps: totalTopics * 3 };
+    }
+
+    function renderTracksStatsAndMatrix() {
+      const tr1 = computeTrackProgress(STUDY_TRACKS[0]);
+      const tr2 = computeTrackProgress(STUDY_TRACKS[1]);
+
+      // Покрытие вопросов из 40 билетов (учитываем завершённые в треке ИЛИ отмеченные «Выучил»)
+      const closedIds = new Set(state.learnedTopics);
+      STUDY_TRACKS.forEach(tr => tr.sessions.forEach(sec => sec.items.forEach(it => {
+        if (isTopicTrackComplete(it.topicId)) closedIds.add(it.topicId);
+      })));
+
+      let closedQuestions = 0;
+      const ticketCov = TICKETS.map(tk => {
+        const c = tk.items.filter(item => closedIds.has(item.topicId)).length;
+        closedQuestions += c;
+        return { num: tk.num, cov: c, total: tk.items.length };
+      });
+      const fullTickets = ticketCov.filter(x => x.cov === x.total).length;
+      const qPct = Math.round((closedQuestions / 120) * 100);
+      const tr1Pct = Math.round((tr1.doneSteps / tr1.totalSteps) * 100);
+      const tr2Pct = Math.round((tr2.doneSteps / tr2.totalSteps) * 100);
+
+      document.getElementById('tracksStatsGrid').innerHTML = `
+        <div class="tk-stat-box">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Трек 1: Золотое ядро</span>
+            <span class="text-amber-600 dark:text-amber-400">${tr1.doneTopics} / ${tr1.totalTopics} тем</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Этапов пройдено: ${tr1.doneSteps} из ${tr1.totalSteps} (${tr1Pct}%)</div>
+          <div class="tk-stat-bar"><div class="tk-stat-fill ${tr1.doneTopics === tr1.totalTopics ? 'is-emerald' : ''}" style="width:${tr1Pct}%"></div></div>
+        </div>
+        <div class="tk-stat-box">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Трек 2: Вторая очередь</span>
+            <span class="text-amber-600 dark:text-amber-400">${tr2.doneTopics} / ${tr2.totalTopics} тем</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Этапов пройдено: ${tr2.doneSteps} из ${tr2.totalSteps} (${tr2Pct}%)</div>
+          <div class="tk-stat-bar"><div class="tk-stat-fill ${tr2.doneTopics === tr2.totalTopics ? 'is-emerald' : ''}" style="width:${tr2Pct}%"></div></div>
+        </div>
+        <div class="tk-stat-box">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Покрытие экзамена</span>
+            <span class="text-emerald-600 dark:text-emerald-400">${closedQuestions} / 120 вопр.</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Полностью готовых билетов: ${fullTickets} из 40 (${qPct}%)</div>
+          <div class="tk-stat-bar"><div class="tk-stat-fill is-emerald" style="width:${qPct}%"></div></div>
+        </div>
+      `;
+
+      document.getElementById('tracksMatrixSummaryRight').textContent = `${closedQuestions} / 120 вопр. • ${fullTickets} полных`;
+      document.getElementById('tracksCoverageMatrix').innerHTML = ticketCov.map(x => `
+        <button type="button" data-jump-ticket="${x.num}" class="tk-mx-btn cov-${x.cov}" title="Открыть билет №${x.num} (${x.cov} из ${x.total})">
+          <div>№${x.num}</div>
+          <div>${x.cov}/${x.total}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderTracksControls() {
+      const trackBtns = [
+        ['1', '🔥 Трек 1: Золотое ядро (18)'],
+        ['2', '📘 Трек 2: Вторая очередь (15)'],
+        ['all', '📋 Все 33 темы по трекам']
+      ];
+      document.getElementById('tracksSwitcherRow').innerHTML = trackBtns.map(([k, lbl]) => `
+        <button type="button" data-pick-track="${k}" class="tk-pill ${state.activeTrack === k ? 'is-active' : ''}">${lbl}</button>
+      `).join('');
+
+      const sesBtns = [['all', 'Все сессии']];
+      if (state.activeTrack === 'all') {
+        sesBtns.push(['1', 'Сессии 1'], ['2', 'Сессии 2'], ['3', 'Сессии 3']);
+      } else {
+        const curTr = STUDY_TRACKS.find(t => String(t.id) === state.activeTrack);
+        if (curTr) {
+          curTr.sessions.forEach(s => sesBtns.push([String(s.num), `Сессия ${s.num}: ${s.title.split('(')[0].trim()}`]));
+        }
+      }
+      document.getElementById('tracksSessionRow').innerHTML = sesBtns.map(([k, lbl]) => `
+        <button type="button" data-pick-session="${k}" class="tk-pill ${state.activeTrackSession === k ? 'is-active' : ''}">${lbl}</button>
+      `).join('');
+    }
+
+    function renderTrackAnswerSpoilerHtml(item) {
+      const topic = TOPIC_MAP[item.topicId];
+      if (!topic) return '';
+      const uid = `tk_${item.track}_${item.num}`;
+      const tab = state.trackAnsTabByUid[uid] || state.answerMode || 'level2';
+
+      let bodyHtml = '';
+      if (tab === 'order' && topic.order) {
+        bodyHtml = renderOrderBlock(topic.order, `tkord_${uid}`);
+      } else if (tab === 'photos' && topic.photos && topic.photos.length) {
+        bodyHtml = renderPhotoGrid(topic.photos, '📷 Схемы и карты к теме:', `tkph_${uid}`);
+      } else {
+        const mode = ['level1', 'level2', 'level3', 'full'].includes(tab) ? tab : 'level2';
+        bodyHtml = `<div class="ans-rich">${getTopicAnswerHtml(topic, mode)}</div>`;
+      }
+
+      const badges = (topic.badges || []).map(b =>
+        `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">${b}</span>`
+      ).join('');
+
+      return `
+        <div class="tk-subtabs">
+          <button type="button" class="tk-mini-btn ${tab === 'level2' ? 'is-active' : ''}" data-tk-ans="level2" data-tk-uid="${uid}">Ур. 2 (35–50 с)</button>
+          <button type="button" class="tk-mini-btn ${tab === 'level1' ? 'is-active' : ''}" data-tk-ans="level1" data-tk-uid="${uid}">Ур. 1 (1–2 м)</button>
+          <button type="button" class="tk-mini-btn ${tab === 'level3' ? 'is-active' : ''}" data-tk-ans="level3" data-tk-uid="${uid}">Ур. 3 (Триггеры)</button>
+          <button type="button" class="tk-mini-btn ${tab === 'full' ? 'is-active' : ''}" data-tk-ans="full" data-tk-uid="${uid}">Подробно</button>
+          ${topic.order ? `<button type="button" class="tk-mini-btn ${tab === 'order' ? 'is-active' : ''}" data-tk-ans="order" data-tk-uid="${uid}">Порядок</button>` : ''}
+          ${topic.photos && topic.photos.length ? `<button type="button" class="tk-mini-btn ${tab === 'photos' ? 'is-active' : ''}" data-tk-ans="photos" data-tk-uid="${uid}">📷 Фото (${topic.photos.length})</button>` : ''}
+        </div>
+        ${badges ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${badges}</div>` : ''}
+        ${bodyHtml}
+      `;
+    }
+
+    function renderTracksView() {
+      const listEl = document.getElementById('tracksList');
+      if (!listEl) return;
+
+      renderTracksStatsAndMatrix();
+      renderTracksControls();
+
+      const visibleTracks = getVisibleTracksList();
+      const q = state.tracksSearch.trim().toLowerCase();
+
+      // Интро выбранного трека (когда выбран 1 конкретный трек)
+      const introEl = document.getElementById('tracksIntroBanner');
+      if (visibleTracks.length === 1 && !q && state.activeTrackSession === 'all') {
+        const tr = visibleTracks[0];
+        introEl.innerHTML = `
+          <div class="tk-panel space-y-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${tr.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${tr.introHtml}</p>
+            <ul class="space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              ${tr.howHtml.map(h => `<li>• ${h}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        introEl.innerHTML = '';
+      }
+
+      const chunks = [];
+      let renderedItemsCount = 0;
+
+      visibleTracks.forEach(tr => {
+        const sessions = tr.sessions.filter(sec => state.activeTrackSession === 'all' || String(sec.num) === state.activeTrackSession);
+        sessions.forEach(sec => {
+          const items = sec.items.filter(it => {
+            if (state.tracksOnlyIncomplete && isTopicTrackComplete(it.topicId)) return false;
+            if (!q) return true;
+            const topic = TOPIC_MAP[it.topicId];
+            const hay = [
+              it.title,
+              it.topicId,
+              it.ticketsRaw,
+              it.selfCheck,
+              topic ? topic.category : ''
+            ].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+          if (!items.length) return;
+
+          const secCompleteCount = sec.items.filter(it => isTopicTrackComplete(it.topicId)).length;
+          chunks.push(`
+            <div class="tk-session-banner">
+              <span>${visibleTracks.length > 1 ? `Трек ${tr.id} • ` : ''}Сессия ${sec.num}. ${sec.title}</span>
+              <span class="tk-sec-badge">${secCompleteCount} / ${sec.items.length} закрыто</span>
+            </div>
+          `);
+
+          items.forEach(it => {
+            renderedItemsCount++;
+            const uid = `tk_${it.track}_${it.num}`;
+            const st = getTrackStepsForTopic(it.topicId);
+            const complete = st.read && st.spoken && st.drill;
+            const isLearned = state.learnedTopics.has(it.topicId);
+            const topic = TOPIC_MAP[it.topicId];
+            const isOpen = Boolean(state.openTrackSpoilerUids[uid]);
+
+            const ticketBtns = it.ticketRefs.map(rf =>
+              `<button type="button" data-jump-ticket="${rf.num}" class="jump-ticket-btn px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-industrial-800 hover:bg-amber-500 hover:text-slate-950 text-slate-700 dark:text-slate-300 font-bold text-xs transition" title="Открыть билет №${rf.num}">${rf.label}</button>`
+            ).join('');
+
+            const stepBtns = TRACK_STEP_DEFS.map(([k, lbl]) => `
+              <button type="button" class="tk-step-btn ${st[k] ? 'is-checked' : ''}" data-tk-step="${k}" data-tk-tid="${it.topicId}" aria-pressed="${st[k]}">
+                <span>${st[k] ? '✓' : '○'}</span>
+                <span>${lbl}</span>
+              </button>
+            `).join('');
+
+            chunks.push(`
+              <article class="tk-card ${complete ? 'is-complete' : ''}" data-tk-card="${uid}">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950">#${it.num}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">🔥 ${it.freq}</span>
+                    ${topic ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-industrial-850 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-industrial-800">${topic.category}</span>` : ''}
+                    ${complete ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">✓ Этапы пройдены</span>` : ''}
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-industrial-850 border border-slate-200 dark:border-industrial-800 cursor-pointer text-xs font-semibold select-none shrink-0">
+                    <input type="checkbox" class="topic-learn-cb w-4 h-4 accent-emerald-500 cursor-pointer" data-topic-id="${it.topicId}" ${isLearned ? 'checked' : ''}>
+                    <span class="${isLearned ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}">${isLearned ? 'Выучил в базе' : 'В базу («Выучил»)'}</span>
+                  </label>
+                </div>
+
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-2 leading-snug">${it.title}</h3>
+
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Билеты:</span>
+                  ${ticketBtns}
+                </div>
+
+                <div class="tk-steps-row">${stepBtns}</div>
+
+                <div class="tk-selfcheck">
+                  <b>🧠 Самопроверка (вспомнить без подглядывания):</b> ${it.selfCheck}
+                </div>
+
+                <details class="tk-answer-box" data-tk-spoiler="${uid}" ${isOpen ? 'open' : ''}>
+                  <summary class="tk-answer-summary">
+                    <span>👁️ Подсмотреть ответ, порядок и фото (${topic ? topic.title : it.topicId})</span>
+                    <span>▾</span>
+                  </summary>
+                  <div class="tk-answer-body" data-tk-ans-body="${uid}">
+                    ${renderTrackAnswerSpoilerHtml(it)}
+                  </div>
+                </details>
+              </article>
+            `);
+          });
+        });
+      });
+
+      if (!renderedItemsCount) {
+        listEl.innerHTML = `
+          <div class="tk-panel text-center py-8">
+            <div class="text-3xl mb-2">🔍</div>
+            <p class="font-bold text-slate-700 dark:text-slate-200">Нет тем по выбранным фильтрам</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Сбросьте поиск, снимите галочку «Только незавершённые» или выберите «Все сессии».</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = chunks.join('');
+      }
+
+      const outroEl = document.getElementById('tracksOutroBanner');
+      if (visibleTracks.length === 1 && visibleTracks[0].summaryBullets && visibleTracks[0].summaryBullets.length && !q && state.activeTrackSession === 'all') {
+        const tr = visibleTracks[0];
+        outroEl.innerHTML = `
+          <div class="tk-panel space-y-2">
+            <h3 class="text-sm font-bold text-amber-700 dark:text-amber-300">📌 Итог после прохождения Трека ${tr.id}</h3>
+            <ul class="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              ${tr.summaryBullets.map(b => `<li>• ${b}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        outroEl.innerHTML = '';
+      }
+    }
+
     // =========================================================================
     // 7. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК И ОБРАБОТЧИКИ СОБЫТИЙ
     // =========================================================================
@@ -7694,10 +9286,12 @@
       const viewSummary = document.getElementById('viewSummary');
       const viewDevice = document.getElementById('viewDevice');
       const viewTerms = document.getElementById('viewTerms');
+      const viewTracks = document.getElementById('viewTracks');
       const btnTickets = document.getElementById('tabBtnTickets');
       const btnSummary = document.getElementById('tabBtnSummary');
       const btnDevice = document.getElementById('tabBtnDevice');
       const btnTerms = document.getElementById('tabBtnTerms');
+      const btnTracks = document.getElementById('tabBtnTracks');
 
       const activeCls = 'tab-btn flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20';
       const inactiveCls = 'tab-btn flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
@@ -7706,11 +9300,13 @@
       viewSummary.classList.toggle('hidden', tab !== 'summary');
       viewDevice.classList.toggle('hidden', tab !== 'device');
       viewTerms.classList.toggle('hidden', tab !== 'terms');
+      if (viewTracks) viewTracks.classList.toggle('hidden', tab !== 'tracks');
 
       btnTickets.className = tab === 'tickets' ? activeCls : inactiveCls;
       btnSummary.className = tab === 'summary' ? activeCls : inactiveCls;
       btnDevice.className = tab === 'device' ? activeCls : inactiveCls;
       btnTerms.className = tab === 'terms' ? activeCls : inactiveCls;
+      if (btnTracks) btnTracks.className = (tab === 'tracks' ? activeCls : inactiveCls).replace('tab-btn ', 'tab-btn tab-btn-tracks ');
 
       if (tab === 'tickets') {
         renderTicketGrid();
@@ -7720,9 +9316,11 @@
         renderSummaryList();
       } else if (tab === 'device') {
         switchDeviceSubTab(state.deviceSubTab);
-      } else {
+      } else if (tab === 'terms') {
         renderTermsCategories();
         renderTermsList();
+      } else if (tab === 'tracks') {
+        renderTracksView();
       }
     }
 
@@ -7757,6 +9355,7 @@
       document.getElementById('tabBtnSummary').addEventListener('click', () => switchTab('summary'));
       document.getElementById('tabBtnDevice').addEventListener('click', () => switchTab('device'));
       document.getElementById('tabBtnTerms').addEventListener('click', () => switchTab('terms'));
+      document.getElementById('tabBtnTracks').addEventListener('click', () => switchTab('tracks'));
 
       // Подрежимы вкладки «Устройство КамАЗ»
       document.getElementById('subBtnRoutes').addEventListener('click', () => switchDeviceSubTab('routes'));
@@ -7925,6 +9524,8 @@
         if (state.activeTab === 'tickets') {
           renderTicketGrid();
           renderTicketCard();
+        } else if (state.activeTab === 'tracks') {
+          renderTracksView();
         } else {
           renderSummaryList();
         }
@@ -8009,6 +9610,85 @@
       };
       document.getElementById('summaryList').addEventListener('click', handleJumpTicketClick);
       document.getElementById('termsList').addEventListener('click', handleJumpTicketClick);
+      document.getElementById('tracksCoverageMatrix').addEventListener('click', handleJumpTicketClick);
+      document.getElementById('tracksList').addEventListener('click', e => {
+        if (e.target.closest('.jump-ticket-btn')) {
+          handleJumpTicketClick(e);
+          return;
+        }
+        const stepBtn = e.target.closest('[data-tk-step]');
+        if (stepBtn) {
+          toggleTrackStep(stepBtn.dataset.tkTid, stepBtn.dataset.tkStep);
+          return;
+        }
+        const ansBtn = e.target.closest('[data-tk-ans]');
+        if (ansBtn) {
+          const uid = ansBtn.dataset.tkUid;
+          state.trackAnsTabByUid[uid] = ansBtn.dataset.tkAns;
+          const parts = uid.split('_');
+          const tr = STUDY_TRACKS.find(x => String(x.id) === parts[1]);
+          const found = tr && tr.sessions.flatMap(s => s.items).find(x => String(x.num) === parts[2]);
+          const box = document.querySelector(`[data-tk-ans-body="${uid}"]`);
+          if (found && box) box.innerHTML = renderTrackAnswerSpoilerHtml(found);
+        }
+      });
+      document.getElementById('tracksList').addEventListener('toggle', e => {
+        const det = e.target.closest('[data-tk-spoiler]');
+        if (!det) return;
+        if (det.open) state.openTrackSpoilerUids[det.dataset.tkSpoiler] = true;
+        else delete state.openTrackSpoilerUids[det.dataset.tkSpoiler];
+      }, true);
+
+      document.getElementById('tracksSwitcherRow').addEventListener('click', e => {
+        const btn = e.target.closest('[data-pick-track]');
+        if (!btn) return;
+        state.activeTrack = btn.dataset.pickTrack;
+        state.activeTrackSession = 'all';
+        renderTracksView();
+      });
+      document.getElementById('tracksSessionRow').addEventListener('click', e => {
+        const btn = e.target.closest('[data-pick-session]');
+        if (!btn) return;
+        state.activeTrackSession = btn.dataset.pickSession;
+        renderTracksView();
+      });
+      const tracksSearchInp = document.getElementById('tracksSearch');
+      const clearTracksSearchBtn = document.getElementById('clearTracksSearch');
+      tracksSearchInp.addEventListener('input', e => {
+        state.tracksSearch = e.target.value;
+        clearTracksSearchBtn.classList.toggle('hidden', !state.tracksSearch);
+        renderTracksView();
+      });
+      clearTracksSearchBtn.addEventListener('click', () => {
+        state.tracksSearch = '';
+        tracksSearchInp.value = '';
+        clearTracksSearchBtn.classList.add('hidden');
+        renderTracksView();
+      });
+      document.getElementById('tracksOnlyIncompleteToggle').addEventListener('change', e => {
+        state.tracksOnlyIncomplete = e.target.checked;
+        renderTracksView();
+      });
+      let tkResetArmed = false, tkResetTimer = null;
+      const tkResetBtn = document.getElementById('tracksResetBtn');
+      tkResetBtn.addEventListener('click', () => {
+        if (!tkResetArmed) {
+          tkResetArmed = true;
+          tkResetBtn.textContent = 'Нажмите ещё раз для сброса трекера';
+          tkResetTimer = setTimeout(() => {
+            tkResetArmed = false;
+            tkResetBtn.textContent = 'Сбросить трекер';
+          }, 3000);
+          return;
+        }
+        clearTimeout(tkResetTimer);
+        tkResetArmed = false;
+        tkResetBtn.textContent = 'Сбросить трекер';
+        state.trackSteps = {};
+        try { localStorage.removeItem(STORAGE_KEYS.trackSteps); } catch (e) {}
+        renderTracksView();
+        showToast('Этапы трек-плана сброшены');
+      });
 
       // Поиск и фильтры во вкладке «Термины»
       const termsSearchInput = document.getElementById('termsSearch');
